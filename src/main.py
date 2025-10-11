@@ -1,20 +1,16 @@
-from src.power import power_function
-from src.constants import SAMPLE_CONSTANT
+"""
+Функция запуска калькулятора.
+"""
+from .calculator import calculate
+from .tokenizer import tokenize
 
 
 def main() -> None:
-    """
-    Обязательнная составляющая программ, которые сдаются. Является точкой входа в приложение
-    :return: Данная функция ничего не возвращает
-    """
-
-    target, degree = map(int, input("Введите два числа разделенные пробелом: ").split(" "))
-
-    result = power_function(target=target, power=degree)
-
+    calculator_input: str = input()
+    tokenized_input = tokenize(calculator_input)
+    result = calculate(tokenized_input)
     print(result)
 
-    print(SAMPLE_CONSTANT)
 
 if __name__ == "__main__":
     main()
